@@ -1,0 +1,7 @@
+{
+  "name": "runApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
