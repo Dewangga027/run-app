@@ -1,0 +1,119 @@
+/* ===================================================
+   EmailLoginSheet — styles for the email login bottom sheet
+   =================================================== */
+
+/* Menghilangkan background autofill bawaan browser WebKit */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  /* Gunakan box-shadow inset warna putih (standar form) */
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+
+  /* Warna teks autofill menyesuaikan palette project (secondary) */
+  -webkit-text-fill-color: var(--ion-color-secondary, #1a1a1a) !important;
+
+  /* Memperlambat transisi background */
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ---- Modal container ---- */
+.email-bottom-sheet {
+  --border-radius: 24px 24px 0 0;
+  --background: #ffffff;
+  --box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* ---- Sheet inner content ---- */
+.email-sheet-content {
+  padding: 42px 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Title ---- */
+.email-sheet-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #1a1a1a;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.4px;
+}
+
+/* ---- Subtitle ---- */
+.email-sheet-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #888888;
+  margin: 0 0 26px 0;
+}
+
+/* ---- Form ---- */
+.email-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---- Input wrapper — provides rounded border & focus ring ---- */
+.email-input-wrapper {
+  border: 1.5px solid #e5e5e5;
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.email-input-wrapper:focus-within {
+  border-color: var(--ion-color-primary);
+}
+
+/* ---- Input field ---- */
+.email-input {
+  --background: #ffffff;
+  --color: var(--ion-color-secondary, #1a1a1a);
+  --placeholder-color: #aaaaaa;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  /* Remove default ion border styles so wrapper handles it */
+  --border-width: 0;
+  --border-color: transparent;
+  --highlight-color-focused: transparent;
+}
+
+/* ---- Submit button ---- */
+.email-submit-btn {
+  --background: var(--ion-color-primary);
+  --background-hover: var(--ion-color-primary-tint);
+  --background-activated: var(--ion-color-primary-shade);
+  --color: #ffffff;
+  --border-radius: 999px;
+  --box-shadow: 0 4px 16px rgba(93, 71, 251, 0.35);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  height: 52px;
+  margin-top: 10px;
+  letter-spacing: -0.1px;
+}
+
+/* ---- Submit spinner ---- */
+.email-submit-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: emailSpinAnim 0.7s linear infinite;
+}
+
+@keyframes emailSpinAnim {
+  to {
+    transform: rotate(360deg);
+  }
+}
